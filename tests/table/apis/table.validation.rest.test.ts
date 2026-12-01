@@ -6,7 +6,7 @@
 import * as assert from "assert";
 import { configLogger } from "../../../src/common/Logger";
 import TableServer from "../../../src/table/TableServer";
-import { getUniqueName } from "../../testutils";
+import { getUniqueName, preferIPv4DnsResolution } from "../../testutils";
 import {
   deleteToAzurite,
   getToAzurite,
@@ -32,6 +32,7 @@ describe("table name validation tests", () => {
   let tableName: string = getUniqueName("flows");
 
   before(async () => {
+    preferIPv4DnsResolution();
     server = new TableTestServerFactory().createServer({
       metadataDBPath: metadataDbPath,
       enableDebugLog: enableDebugLog,

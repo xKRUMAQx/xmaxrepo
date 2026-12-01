@@ -10,6 +10,7 @@ General:
 - Fix building failure on Node 22 platform.
 - Fix * IfMatch for non-existent resource not throwing 412 Precondition Failed
 - Update Node 22 Alpine base image from 3.21 to 3.23 to address critical CVEs
+- Fix table production-style URL tests failing on macOS with Node 18 by preferring IPv4 DNS resolution.
 
 ## 2025.07 Version 3.35.0
 

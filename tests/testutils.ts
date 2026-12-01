@@ -1,3 +1,4 @@
+import { setDefaultResultOrder } from "dns";
 import { StorageServiceClient } from "azure-storage";
 import { randomBytes } from "crypto";
 import { createWriteStream, readFileSync } from "fs";
@@ -125,6 +126,11 @@ export function appendToURLPath(url: string, name: string): string {
   urlParsed.pathname = path;
 
   return urlParsed.href;
+}
+
+// Node 18 on macOS may resolve *.localhost to ::1 first, while test servers listen on 127.0.0.1 only.
+export function preferIPv4DnsResolution(): void {
+  setDefaultResultOrder("ipv4first");
 }
 
 export async function createRandomLocalFile(
