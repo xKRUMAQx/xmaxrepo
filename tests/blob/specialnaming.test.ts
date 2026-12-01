@@ -14,7 +14,8 @@ import {
   appendToURLPath,
   EMULATOR_ACCOUNT_KEY,
   EMULATOR_ACCOUNT_NAME,
-  getUniqueName
+  getUniqueName,
+  preferIPv4DnsResolution
 } from "../testutils";
 
 // Set true to enable debug log
@@ -50,6 +51,7 @@ describe("SpecialNaming", () => {
   const containerClient = serviceClient.getContainerClient(containerName);
 
   before(async () => {
+    preferIPv4DnsResolution();
     await server.start();
     await containerClient.create();
   });
