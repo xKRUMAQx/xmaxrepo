@@ -1,5 +1,7 @@
+import { setDefaultResultOrder } from "dns";
 import { StorageServiceClient } from "azure-storage";
 import { randomBytes } from "crypto";
+import * as dns from "dns";
 import { createWriteStream, readFileSync } from "fs";
 import { sign } from "jsonwebtoken";
 import { join } from "path";
@@ -9,6 +11,14 @@ import { URL } from "url";
 export const EMULATOR_ACCOUNT_NAME = "devstoreaccount1";
 export const EMULATOR_ACCOUNT_KEY =
   "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==";
+
+// Test servers bind to 127.0.0.1 only; Node 18 on macOS may resolve *.localhost to ::1 first
+export function preferIPv4DnsResolution(): void {
+  const setOrder = (dns as any).setDefaultResultOrder;
+  if (typeof setOrder === "function") {
+    setOrder("ipv4first");
+  }
+}
 
 export function getUniqueName(prefix: string): string {
   return `${prefix}${new Date().getTime()}${padStart(
@@ -125,6 +135,11 @@ export function appendToURLPath(url: string, name: string): string {
   urlParsed.pathname = path;
 
   return urlParsed.href;
+}
+
+// Node 18 on macOS may resolve *.localhost to ::1 first, while test servers listen on 127.0.0.1 only.
+export function preferIPv4DnsResolution(): void {
+  setDefaultResultOrder("ipv4first");
 }
 
 export async function createRandomLocalFile(

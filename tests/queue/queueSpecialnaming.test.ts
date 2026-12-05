@@ -14,6 +14,7 @@ import {
   EMULATOR_ACCOUNT_KEY,
   EMULATOR_ACCOUNT_NAME,
   getUniqueName,
+  preferIPv4DnsResolution,
   rmRecursive
 } from "../testutils";
 import QueueTestServerFactory from "./utils/QueueTestServerFactory";
@@ -58,6 +59,7 @@ describe("Queue SpecialNaming", () => {
   let server: Server;
 
   before(async () => {
+    preferIPv4DnsResolution();
     server = new QueueTestServerFactory().createServer({
       metadataDBPath: metadataDbPath,
       extentDBPath: extentDbPath,
